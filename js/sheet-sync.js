@@ -33,7 +33,9 @@
     if(paused()&&!force)return;if(busy){again=true;return;}busy=true;badge('↑ syncing…');
     try{var sv=await getSheet(),m=merge(sv,DB);adopt(m);
       if(!real(DB)){badge('⚠ ข้อมูลว่าง ไม่ push','#ffb4a8');busy=false;return;}
-      var pub=await pubItems(),body={token:cfg.writeToken,mod:Date.now(),data:{deleted:DB.deleted||[],settings:[{id:'me',name:DB.meName||''}]},pub:pub};TBL.forEach(function(t){body.data[t]=DB[t]||[];});
+      var pub=null;try{pub=await pubItems();}catch(e){pub=null;}var body={token:cfg.writeToken,mod:Date.now(),data:{deleted:DB.deleted||[],settings:[{id:'me',name:DB.meName||''}]},pub:pub};TBL.forEach(function(t){body.data[t]=DB[t]||[];});
+/* Dec 3 2026: stamp balance AS OF TODAY for LegacyMan (read-only): P = principal incl. interest already capitalised, I = interest accrued since last cut-off. No future interest. */
+try{var _td=today();body.data.debtors=(DB.debtors||[]).map(function(d){var o=Object.assign({},d);try{var c=calc(d,0,0);o.bal_P=Math.round((c.P||0)*100)/100;o.bal_I=Math.round((c.I||0)*100)/100;o.bal_now=Math.round(((c.P||0)+(c.I||0))*100)/100;o.bal_at=_td;}catch(x){}return o;});}catch(x){}
       var res=await fetchJson(cfg.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
       if(!res||!res.ok)throw new Error(res&&res.error||'push failed');
       LS.removeItem(DIRTY);badge('☁ synced '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),'#9fe3b4');

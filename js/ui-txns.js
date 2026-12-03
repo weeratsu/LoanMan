@@ -30,4 +30,4 @@ document.addEventListener('change',function(e){if(e.target&&e.target.id==='xType
 
 function xNewToggle(){var n=$('xDid')&&$('xDid').value==='__new',w=$('xNewW');if(w)w.style.display=n?'':'none';if(n&&$('xNewP'))setTimeout(function(){$('xNewP').focus()},30);}
 
-function askClose(did){var d=getD(did);if(!d||d.status==='closed')return;var c=calc(d,0,0);if(c.P>0.005||!txOf(did).length)return;setTimeout(function(){if(confirm('ยอดคงค้างของ "'+d.name+'" เป็น 0 แล้ว\nปิดสัญญานี้เลยไหม?')){d.status='closed';save();safeRender();}},50);}
+function askClose(did){var d=getD(did);if(!d||d.status==='closed'||d.noAsk)return;var c=calc(d,0,0);if(Math.abs(c.P)>0.005||!txOf(did).length)return;setTimeout(function(){if(confirm('ยอดคงค้างของ "'+d.name+'" เป็น 0 แล้ว (จ่ายครบ)\nปิดสัญญานี้เลยไหม?\n\nถ้าเป็นสัญญายืม-คืนต่อเนื่อง กดยกเลิก แล้วติ๊ก \"ยืม-คืนต่อเนื่อง\" ในหน้าสัญญา จะไม่ถามอีก')){d.status='closed';save();safeRender();}},50);}

@@ -2,10 +2,10 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LoanMan · Creditor</title>
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<script>window.addEventListener('error',function(e){var b=document.getElementById('errbar');if(b&&e.message&&e.message!=='Script error.'){b.textContent='⚠ '+e.message;b.style.display='block';}});</script><script src="js/vendor/chart.umd.min.js?v=20261202191915"></script>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('errbar');if(b&&e.message&&e.message!=='Script error.'){b.textContent='⚠ '+e.message;b.style.display='block';}});</script><script src="js/vendor/chart.umd.min.js?v=20261203113406"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261202191915"></head><body>
+<link rel="stylesheet" href="css/style.css?v=20261203113406"></head><body>
 <header><h1>💰 LoanMan</h1><nav id="nav">
 <button data-t="dash" class="on">ภาพรวม</button><button data-t="txns">รายการยืม/คืน</button><button data-t="period">สรุปงวด</button><button data-t="pred">คาดการณ์</button><button data-t="tl">Timeline</button><button data-t="share">แชร์เงิน</button><span class="navsep"></span><button data-t="people">ลูกหนี้</button><button data-t="debtors">สัญญา</button><button data-t="setup">⚙ Setup</button></nav>
 <span id="selWrap" style="margin-left:auto;color:#cfe0ff">ลูกหนี้ <select id="selP"></select> สัญญา <select id="selD"></select></span></header>
@@ -37,7 +37,7 @@
 <div><label>ประเภท</label><select id="dKind"><option value="daily">เงินสด ดอกรายวัน</option><option value="card">ผ่อนบัตร (0%/ดอกคงที่)</option><option value="hist">ประวัติ (นำเข้า)</option></select></div>
 <div><label>วิธีจ่าย / บัตร</label><select id="dMid"></select></div>
 <div><label>จำนวนงวด (บัตร)</label><input id="dMonths" type="number" style="width:70px"></div>
-<div><label>สถานะ</label><select id="dStatus"><option value="active">ใช้งาน</option><option value="closed">ปิดแล้ว</option></select></div>
+<div><label>สถานะ</label><select id="dStatus"><option value="active">ใช้งาน</option><option value="closed">ปิดแล้ว</option></select></div><div><label>&nbsp;</label><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:#222"><input type="checkbox" id="dNoAsk" style="width:auto"> ยืม-คืนต่อเนื่อง (ไม่ถามปิดเมื่อยอด 0)</label></div>
 <div><label>ดอกเบี้ย (%)</label><input id="dRate" type="number" step="0.01" style="width:90px"></div>
 <div><label>ต่อ</label><select id="dRateU"><option value="y">ปี</option><option value="m">เดือน</option></select></div>
 <div><label>ค่างวดเริ่มต้น/เดือน (0=ไม่กำหนด)</label><input id="dInst" type="number" step="0.01" style="width:130px"></div>
@@ -100,25 +100,25 @@
 
 
 </main>
-<script src="js/storage.js?v=20261202191915"></script>
-<script src="js/utils.js?v=20261202191915"></script>
-<script src="js/table-search.js?v=20261202191915"></script>
-<script src="js/table-sort.js?v=20261202191915"></script>
-<script src="js/engine.js?v=20261202191915"></script>
-<script src="js/charts.js?v=20261202191915"></script>
-<script src="js/ui-dashboard.js?v=20261202191915"></script>
-<script src="js/ui-people.js?v=20261202191915"></script>
-<script src="js/ui-debtors.js?v=20261202191915"></script>
-<script src="js/ui-txns.js?v=20261202191915"></script>
-<script src="js/ui-period.js?v=20261202191915"></script>
-<script src="js/ui-timeline.js?v=20261202191915"></script>
-<script src="js/ui-predict.js?v=20261202191915"></script>
-<script src="js/ui-setup.js?v=20261202191915"></script>
-<script src="js/pin-crypto.js?v=20261202191915"></script>
-<script src="js/ui-share.js?v=20261202191915"></script>
-<script src="js/ui-data.js?v=20261202191915"></script>
-<script src="js/modal.js?v=20261202191915"></script>
+<script src="js/storage.js?v=20261203113406"></script>
+<script src="js/utils.js?v=20261203113406"></script>
+<script src="js/table-search.js?v=20261203113406"></script>
+<script src="js/table-sort.js?v=20261203113406"></script>
+<script src="js/engine.js?v=20261203113406"></script>
+<script src="js/charts.js?v=20261203113406"></script>
+<script src="js/ui-dashboard.js?v=20261203113406"></script>
+<script src="js/ui-people.js?v=20261203113406"></script>
+<script src="js/ui-debtors.js?v=20261203113406"></script>
+<script src="js/ui-txns.js?v=20261203113406"></script>
+<script src="js/ui-period.js?v=20261203113406"></script>
+<script src="js/ui-timeline.js?v=20261203113406"></script>
+<script src="js/ui-predict.js?v=20261203113406"></script>
+<script src="js/ui-setup.js?v=20261203113406"></script>
+<script src="js/pin-crypto.js?v=20261203113406"></script>
+<script src="js/ui-share.js?v=20261203113406"></script>
+<script src="js/ui-data.js?v=20261203113406"></script>
+<script src="js/modal.js?v=20261203113406"></script>
 <script src="js/config-sheet.js"></script>
-<script src="js/sheet-sync.js?v=20261202191915"></script>
-<script src="js/app.js?v=20261202191915"></script>
+<script src="js/sheet-sync.js?v=20261203113406"></script>
+<script src="js/app.js?v=20261203113406"></script>
 </body></html>
