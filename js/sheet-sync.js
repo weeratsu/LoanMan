@@ -36,6 +36,10 @@
       var pub=null;try{pub=await pubItems();}catch(e){pub=null;}var body={token:cfg.writeToken,mod:Date.now(),data:{deleted:DB.deleted||[],settings:[{id:'me',name:DB.meName||''}]},pub:pub};TBL.forEach(function(t){body.data[t]=DB[t]||[];});
 /* Dec 3 2026: stamp balance AS OF TODAY for LegacyMan (read-only): P = principal incl. interest already capitalised, I = interest accrued since last cut-off. No future interest. */
 try{var _td=today();body.data.debtors=(DB.debtors||[]).map(function(d){var o=Object.assign({},d);try{var c=calc(d,0,0);o.bal_P=Math.round((c.P||0)*100)/100;o.bal_I=Math.round((c.I||0)*100)/100;o.bal_now=Math.round(((c.P||0)+(c.I||0))*100)/100;o.bal_at=_td;}catch(x){}return o;});}catch(x){}
+/* Dec 15 2026: LoanMan's own summary table (recomputed here so it is always current) */
+try{if(typeof renderDash==='function'){try{renderDash();}catch(x){}}if(window.LM_SUMMARY){body.data.settings=(body.data.settings||[]).filter(function(x){return x.id!=='summary';});body.data.settings.push({id:'summary',name:JSON.stringify(window.LM_SUMMARY),at:window.LM_SUMMARY.at});}}catch(x){}
+/* Dec 15 2026: shared-bill balance per person (what they still owe me from แชร์เงิน) for LegacyMan */
+try{if(typeof shOwe==='function'){body.data.settings=(body.data.settings||[]).filter(function(x){return x.id!=='share_owe';});var _so={};(DB.people||[]).forEach(function(p){var v=+shOwe(p.id)||0;if(Math.abs(v)>0.005)_so[p.id]=Math.round(v*100)/100;});body.data.settings.push({id:'share_owe',name:JSON.stringify(_so),at:_td});}}catch(x){}
       var res=await fetchJson(cfg.endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
       if(!res||!res.ok)throw new Error(res&&res.error||'push failed');
       LS.removeItem(DIRTY);badge('☁ synced '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}),'#9fe3b4');
@@ -43,7 +47,7 @@ try{var _td=today();body.data.debtors=(DB.debtors||[]).map(function(d){var o=Obj
     busy=false;if(again){again=false;push();}}
   async function pull(){if(paused()){badge('⏸ sync หยุดอยู่ (local)');return;}if(busy)return;
     try{var sv=await getSheet();if(!real(sv)&&real(DB)){push();return;}
-      var ch=adopt(merge(DB,sv));if(LS.getItem(DIRTY)==='1')push();else badge(ch?'☁ อัปเดตจาก Sheet แล้ว':'☁ synced','#9fe3b4');
+      var ch=adopt(merge(DB,sv));if(LS.getItem(DIRTY)==='1')push();else if(LS.getItem('lm_bal_day')!==today()){LS.setItem('lm_bal_day',today());push();}/* Dec 15 2026: refresh balances for LegacyMan once a day on open */else badge(ch?'☁ อัปเดตจาก Sheet แล้ว':'☁ synced','#9fe3b4');
     }catch(e){badge('⚠ offline: '+String(e.message||e).slice(0,50),'#ffb4a8');}}
   var _save=window.save;
   window.save=function(){var n=stamp();_save();if(!n)return;LS.setItem(DIRTY,'1');if(paused()){badge('⏸ sync หยุดอยู่ (local)');return;}badge('✎ รอ sync…','#ffd98a');clearTimeout(timer);timer=setTimeout(push,1500);};
