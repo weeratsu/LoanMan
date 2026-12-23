@@ -93,3 +93,5 @@ canvas{max-width:100%!important}
  th,td{padding:6px}
 }
 .pos.neg0{color:#1e8449!important}.pos.zero0{color:#aaa!important}
+.pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.pill{border:1px solid #c9d3e3;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer;font-family:var(--font);font-size:13px}.pill.on{background:#2a64b8;color:#fff;border-color:#2a64b8}
+td.red{color:#c0392b}

@@ -2,10 +2,10 @@
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LoanMan · Creditor</title>
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><script>/* Dec 15 2026: manifest only over http(s) — file:// blocks it (CORS error in console) */if(location.protocol!=='file:'){var _m=document.createElement('link');_m.rel='manifest';_m.href='manifest.webmanifest';document.head.appendChild(_m);}</script>
-<script>window.addEventListener('error',function(e){var b=document.getElementById('errbar');if(b&&e.message&&e.message!=='Script error.'){b.textContent='⚠ '+e.message;b.style.display='block';}});</script><script src="js/vendor/chart.umd.min.js?v=20261215172500"></script>
+<script>window.addEventListener('error',function(e){var b=document.getElementById('errbar');if(b&&e.message&&e.message!=='Script error.'){b.textContent='⚠ '+e.message;b.style.display='block';}});</script><script src="js/vendor/chart.umd.min.js?v=20261223124947"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261215172500"></head><body>
+<link rel="stylesheet" href="css/style.css?v=20261223124947"></head><body>
 <header><h1>💰 LoanMan</h1><nav id="nav">
 <button data-t="dash" class="on">ภาพรวม</button><button data-t="txns">รายการยืม/คืน</button><button data-t="period">สรุปงวด</button><button data-t="pred">คาดการณ์</button><button data-t="tl">Timeline</button><button data-t="share">แชร์เงิน</button><button data-t="sump">สรุปลูกหนี้</button><span class="navsep"></span><button data-t="people">ลูกหนี้</button><button data-t="debtors">สัญญา</button><button data-t="setup">⚙ Setup</button></nav>
 <span id="selWrap" style="margin-left:auto;color:#cfe0ff">ลูกหนี้ <select id="selP"></select> สัญญา <select id="selD"></select></span></header>
@@ -77,6 +77,7 @@
 <div><label>แบ่งแบบ</label><select id="sMode" onchange="shCalc()"><option value="eq">หารเท่ากัน</option><option value="cu">กำหนดเอง</option></select></div>
 <div><label>ทำซ้ำ</label><select id="sRec"><option value="">ครั้งเดียว</option><option value="m">ทุกเดือน</option><option value="y">ทุกปี</option></select></div><div><label>ถึงวันที่ (ไม่ใส่=ไม่มีกำหนด)</label><input id="sUntil" type="date"></div>
 <div style="flex-basis:100%"><label>ใครแชร์บ้าง</label><div id="sParts" class="shgrid"></div><div style="display:flex;gap:6px;margin-top:6px"><input id="sNewP" placeholder="➕ ลูกหนี้ใหม่ แล้วกด Enter" style="max-width:240px" onkeydown="if(event.key==='Enter'){event.preventDefault();event.stopPropagation();shAddP();}"><span class="btn addp" role="button" tabindex="0" onclick="shAddP()">+ เพิ่ม</span></div><p class="muted" id="sSum"></p></div></div></div>
+<div class="card"><h3>👥 กรุ๊ปแชร์</h3><div id="shGrp" class="pills"></div><p class="muted" id="shGrpInfo"></p></div>
 <div class="card"><h3>💰 ใครต้องจ่ายใคร</h3><div id="shSettle"></div></div>
 <div class="card"><h3>ยอดสุทธิแต่ละคน</h3><div class="tw" id="shBal"></div></div>
 <div class="card"><h3>รายการทั้งหมด</h3><div class="tw" id="shTbl"></div></div></section>
@@ -102,26 +103,26 @@
 
 
 </main>
-<script src="js/storage.js?v=20261215172500"></script>
-<script src="js/utils.js?v=20261215172500"></script>
-<script src="js/table-search.js?v=20261215172500"></script>
-<script src="js/table-sort.js?v=20261215172500"></script>
-<script src="js/engine.js?v=20261215172500"></script>
-<script src="js/charts.js?v=20261215172500"></script>
-<script src="js/ui-dashboard.js?v=20261215172500"></script>
-<script src="js/ui-people.js?v=20261215172500"></script>
-<script src="js/ui-debtors.js?v=20261215172500"></script>
-<script src="js/ui-txns.js?v=20261215172500"></script>
-<script src="js/ui-period.js?v=20261215172500"></script>
-<script src="js/ui-timeline.js?v=20261215172500"></script>
-<script src="js/ui-predict.js?v=20261215172500"></script>
-<script src="js/ui-setup.js?v=20261215172500"></script>
-<script src="js/pin-crypto.js?v=20261215172500"></script>
-<script src="js/ui-share.js?v=20261215172500"></script>
-<script src="js/ui-data.js?v=20261215172500"></script>
-<script src="js/modal.js?v=20261215172500"></script>
+<script src="js/storage.js?v=20261223124947"></script>
+<script src="js/utils.js?v=20261223124947"></script>
+<script src="js/table-search.js?v=20261223124947"></script>
+<script src="js/table-sort.js?v=20261223124947"></script>
+<script src="js/engine.js?v=20261223124947"></script>
+<script src="js/charts.js?v=20261223124947"></script>
+<script src="js/ui-dashboard.js?v=20261223124947"></script>
+<script src="js/ui-people.js?v=20261223124947"></script>
+<script src="js/ui-debtors.js?v=20261223124947"></script>
+<script src="js/ui-txns.js?v=20261223124947"></script>
+<script src="js/ui-period.js?v=20261223124947"></script>
+<script src="js/ui-timeline.js?v=20261223124947"></script>
+<script src="js/ui-predict.js?v=20261223124947"></script>
+<script src="js/ui-setup.js?v=20261223124947"></script>
+<script src="js/pin-crypto.js?v=20261223124947"></script>
+<script src="js/ui-share.js?v=20261223124947"></script>
+<script src="js/ui-data.js?v=20261223124947"></script>
+<script src="js/modal.js?v=20261223124947"></script>
 <script src="js/config-sheet.js"></script>
-<script src="js/sheet-sync.js?v=20261215172500"></script>
-<script src="js/app.js?v=20261215172500"></script>
-<script src="js/scroll-chain.js?v=20261215172500"></script>
+<script src="js/sheet-sync.js?v=20261223124947"></script>
+<script src="js/app.js?v=20261223124947"></script>
+<script src="js/scroll-chain.js?v=20261223124947"></script>
 </body></html>

@@ -7,7 +7,7 @@
     if(/^https?:$/.test(location.protocol)){var _p=function(){var a=document.createElement('a');a.href='login.html';a.textContent='🔐 Login sync';a.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;background:#2a64b8;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px #0003';document.body.appendChild(a);};if(document.body)_p();else window.addEventListener('DOMContentLoaded',_p);}
     return;}
   window.LM_SYNC_ON=true;
-  var TBL=['people','debtors','txns','banks','methods','shares'],DIRTY='loanman_dirty',timer=null,busy=false,again=false;
+  var TBL=['people','debtors','txns','banks','methods','shares','shGroups'],DIRTY='loanman_dirty',timer=null,busy=false,again=false;
   function paused(){return LS.getItem('loanman_sync_off')==='1';}
   function badge(t,c){var b=document.getElementById('syncBadge');if(!b){b=document.createElement('div');b.id='syncBadge';b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9999;background:#1f3b63;padding:6px 12px;border-radius:16px;font-size:12px;box-shadow:0 2px 8px #0003;transition:opacity .4s';(document.body||document.documentElement).appendChild(b);}clearTimeout(b._h);b.style.opacity='1';b.textContent=t;b.style.color=c||'#cfe0ff';if(/^☁/.test(t))b._h=setTimeout(function(){b.style.opacity='.55'},4000);}
   function sleep(ms){return new Promise(function(r){setTimeout(r,ms)});}
